@@ -131,9 +131,6 @@
         <button onclick="loadSampleData()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors">
           Load Sample ID Portfolio
         </button>
-        <button onclick="loadAccendraPreset()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
-          Load Accendra Health Preset
-        </button>
         <button onclick="confirmClearAll()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition-colors">
           Start Blank
         </button>
@@ -683,11 +680,8 @@
         <div class="pt-2 border-t border-slate-100">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Quick Workspace Presets</p>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="loadAccendraPreset(); closeProfileModal();" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors">
-              Accendra Health L&D Baseline
-            </button>
             <button type="button" onclick="loadSampleData(); closeProfileModal();" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors">
-              Universal ID Sample
+              Load Universal ID Sample
             </button>
           </div>
         </div>
@@ -725,392 +719,93 @@
     // =========================================================================
     const STORAGE_KEY = 'id_studio_portfolio_v3';
 
-    const ACCENDRA_PORTFOLIO = {
-      profile: {
-        designerName: 'Ashutosh Suryawanshi',
-        role: 'Instructional Designer',
-        organization: 'Accendra Health (L&D)',
-        managerName: 'Deepak Bhatt',
-        workload: 'Balanced'
-      },
-      escalations: [
-        'Confirm revised target completion date for Qualification Essentials (replacing outdated Jan 2026 date).',
-        'Need Electronic Eligibility (EE) clarification and ANA/ACIS screenshots to unblock downstream modules.',
-        'Awaiting SME feedback/green light on Byram Learning Pilot 1 (Multilayer Kit Training) to kick off Trainings 2 & 3.'
-      ],
-      projects: [
-        {
-          id: 'acc-1',
-          code: 'QUAL-OPS',
-          title: 'Qualification Essentials for Branch Operations',
-          phase: 'Authoring / Build',
-          progress: 35,
-          assignedDate: '2026-10-01',
-          targetDate: '',
-          completedDate: '',
-          modality: 'Multi-Module Curriculum',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '7 Modules',
-          sourceReadiness: 'Partial / Gaps',
-          tools: ['Articulate Rise 360', 'Synthesia', 'PowerPoint'],
-          stakeholders: ['Erika (Medicare Portal SME)', 'Akshay Khandelwal (Co-dev)'],
-          description: 'Seven-module learning program covering Branch Operations processes, Medicare Portal verification, and DME MAC jurisdictions.',
-          achievements: 'Completed Modules 1–2 and Module 3 Lesson 1; extracted Noridian portal demo steps from Oct 15 SME recording without scheduling extra SME calls.',
-          nextWeekPlan: 'Complete Module 3, Lesson 2, followed by Lessons 3, 4, and 5.\nIncorporate OTP login requirements, servicing branch NPI from ACIS, and DME MAC jurisdiction maps.',
-          checkIns: [
-            {
-              id: 'ci-acc-102',
-              date: '2026-11-25',
-              hours: 14,
-              progressSnapshot: 35,
-              notes: 'Completed Module 3, Lesson 1 (What Does the Medicare Portal Tell You?).\nReviewed October 15 team meeting recording and confirmed Noridian demonstration approach with Erika.\nRecommended revising ANA Key Terms introduction wording to align with the matching assessment.'
-            },
-            {
-              id: 'ci-acc-101',
-              date: '2026-11-11',
-              hours: 16,
-              progressSnapshot: 25,
-              notes: 'Completed Module 1 and progressed through Module 2; coordinated assigned Lesson 2–5 development tasks with Akshay Khandelwal.'
-            }
-          ],
-          blockers: [
-            'Patient information required in ANA',
-            'Required ACIS screenshots pending',
-            'Clarification required regarding Electronic Eligibility (EE) before building subsequent blocks'
-          ],
-          effortPercent: 50
-        },
-        {
-          id: 'acc-2',
-          code: 'BYRAM-PILOT',
-          title: 'Byram Learning / Quiz Pilot (Pilot 1: Multilayer Kit Training & Trainings 2–3)',
-          phase: 'SME Review',
-          progress: 35,
-          assignedDate: '2026-10-05',
-          targetDate: '',
-          completedDate: '',
-          modality: 'eLearning Module',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '3-Training Series (Pilot: 4 Lessons)',
-          sourceReadiness: 'Ready / Complete',
-          tools: ['Articulate Rise 360', 'Workday LMS', 'PowerPoint'],
-          stakeholders: ['Jeff (Pilot Sponsor)', 'Byram SMEs'],
-          description: 'Three-training Byram Learning / Quiz Pilot initiative. Pilot 1 (Multilayer Kit Training) converted from an 18-slide PowerPoint into a 4-lesson Rise course.',
-          achievements: 'Transformed legacy 18-slide Multilayer Kit deck into a 4-lesson Rise course with video integration, knowledge checks, and Workday LMS quiz alignment; submitted Oct 30 and signed off Nov 16.',
-          nextWeekPlan: 'Confirm final Workday LMS publication status and quiz restoration for Pilot 1 (Multilayer Kit Training).\nBegin development on Training 2 and Training 3 once SME feedback is received.',
-          checkIns: [
-            {
-              id: 'ci-acc-202',
-              date: '2026-11-16',
-              hours: 6,
-              progressSnapshot: 35,
-              notes: 'Jeff confirmed Pilot Training 1 (Multilayer Kit Training) should be considered completed since no SME feedback was returned.\nVerified remaining quiz restoration and Workday LMS completion settings.'
-            },
-            {
-              id: 'ci-acc-201',
-              date: '2026-10-30',
-              hours: 15,
-              progressSnapshot: 30,
-              notes: 'Completed Pilot Training 1 (Multilayer Kit Training) covering kit components, coverage/quantity matching, W flag, SA3, and order verification; shared with business for review.'
-            }
-          ],
-          blockers: [
-            'SME feedback / green light required before starting Training 2'
-          ],
-          effortPercent: 35
-        },
-        {
-          id: 'acc-3',
-          code: 'APR125',
-          title: 'Workplace Harassment Training (APR125)',
-          phase: 'On Hold',
-          progress: 85,
-          assignedDate: '2026-09-15',
-          targetDate: '',
-          completedDate: '',
-          modality: 'eLearning Module',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '45 mins',
-          sourceReadiness: 'Ready / Complete',
-          tools: ['Articulate Storyline', 'PDF Review'],
-          stakeholders: ['Clarissa (Draft Review)', 'Paige (Policy SME)', 'L&D Team'],
-          description: 'Revision of Workplace Harassment Training to align with Accendra Health Anti-Harassment policies, Social Media Policy interactions, and branding.',
-          achievements: 'Updated Apria references to Accendra Health, revised slides 79–84 and Social Media Policy interactions while maintaining existing course visual identity.',
-          nextWeekPlan: 'On hold per leadership direction (effective Nov 7, 2026); ready to resume final QA upon green light.',
-          checkIns: [
-            {
-              id: 'ci-acc-302',
-              date: '2026-11-07',
-              hours: 1,
-              progressSnapshot: 85,
-              notes: 'Training placed on hold effective November 7, 2026.'
-            },
-            {
-              id: 'ci-acc-301',
-              date: '2026-10-14',
-              hours: 14,
-              progressSnapshot: 85,
-              notes: 'Incorporated Paige feedback, revised slides 79–84, updated Social Media Policy interactions, and shared updated draft with Clarissa.'
-            }
-          ],
-          blockers: [
-            'Training placed on hold effective November 7, 2026; awaiting leadership signal to resume'
-          ],
-          effortPercent: 0
-        },
-        {
-          id: 'acc-4',
-          code: 'SCORM-MIG',
-          title: 'Quiz Conversion into SCORM Packages for Migration',
-          phase: 'Published',
-          progress: 100,
-          assignedDate: '2026-10-10',
-          targetDate: '2026-11-15',
-          completedDate: '2026-11-12',
-          modality: 'Quiz / SCORM Migration',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '3 SCORM Packages',
-          sourceReadiness: 'Ready / Complete',
-          tools: ['SCORM', 'Workday LMS'],
-          stakeholders: ['Deepak Bhatt', 'Akshay Khandelwal'],
-          description: 'Conversion and validation of prioritized legacy quizzes into SCORM packages to support LMS migration.',
-          achievements: 'Resolved migration error packages and uploaded 3 completed SCORM files to shared folders with Akshay Khandelwal.',
-          nextWeekPlan: 'Completed',
-          checkIns: [
-            {
-              id: 'ci-acc-401',
-              date: '2026-11-12',
-              hours: 8,
-              progressSnapshot: 100,
-              notes: 'Prioritized quizzes with migration errors with Deepak; converted and uploaded 3 SCORM packages to respective folders with Akshay Khandelwal.'
-            }
-          ],
-          blockers: [],
-          effortPercent: 15
-        }
-      ]
-    };
-
     const SAMPLE_PORTFOLIO = {
       profile: {
-        designerName: 'Alex Rivera',
+        designerName: 'Jordan Taylor',
         role: 'Instructional Designer',
-        organization: 'Enterprise Learning & Development',
-        managerName: 'Jordan Taylor (L&D Lead)',
+        organization: 'L&D Team',
+        managerName: 'Morgan Lee',
         workload: 'Balanced'
       },
       escalations: [
-        'Need SME clarification on Electronic Eligibility workflow before building downstream modules.',
-        'Confirm target completion date for multi-module Operations program.',
-        'Awaiting final business feedback on Pilot Training 1 to unlock Modules 2 & 3.'
+        'Awaiting InfoSec SME sign-off on simulated phishing email examples before final LMS packaging.'
       ],
       projects: [
         {
-          id: 'proj-1',
-          code: 'OPS-201',
-          title: 'Qualification Essentials for Branch Operations',
+          id: 'proj-sample-1',
+          code: 'SEC-101',
+          title: 'Cybersecurity & Phishing Awareness Essentials',
           phase: 'Authoring / Build',
-          progress: 35,
-          assignedDate: '2026-10-01',
-          targetDate: '2026-12-18',
-          completedDate: '',
-          modality: 'Multi-Module Curriculum',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '7 Modules (~90 mins)',
-          sourceReadiness: 'Partial / Gaps',
-          tools: ['Articulate Rise 360', 'Synthesia', 'PowerPoint'],
-          stakeholders: ['Erika (Portal SME)', 'Akshay (Co-Developer)'],
-          description: '7-module operational onboarding curriculum covering portal verification, jurisdiction rules, and order processing.',
-          achievements: 'Completed Modules 1–2 and Module 3 Lesson 1; extracted Noridian portal demo steps from SME recordings.',
-          nextWeekPlan: 'Develop Module 3, Lesson 2 content and knowledge checks.\nIntegrate OTP login, servicing branch NPI, and DME MAC jurisdiction maps.',
-          checkIns: [
-            {
-              id: 'ci-104',
-              date: '2026-11-26',
-              hours: 14,
-              progressSnapshot: 35,
-              notes: 'Completed Module 3, Lesson 1 (What Does the Medicare Portal Tell You?).\nReviewed October SME recording to extract Noridian portal demo steps without scheduling extra SME calls.\nAligned ANA Key Terms introduction with assessment expectations.'
-            },
-            {
-              id: 'ci-103',
-              date: '2026-11-19',
-              hours: 12,
-              progressSnapshot: 28,
-              notes: 'Finalized Module 2 interactive scenarios and knowledge checks.\nCoordinated with Akshay on Module 3 lesson outline and asset checklist.'
-            },
-            {
-              id: 'ci-102',
-              date: '2026-11-12',
-              hours: 10,
-              progressSnapshot: 20,
-              notes: 'Completed Module 1 build in Articulate Rise 360.\nSubmitted Module 1 alpha link to Erika for initial SME accuracy check.'
-            },
-            {
-              id: 'ci-101',
-              date: '2026-11-05',
-              hours: 8,
-              progressSnapshot: 10,
-              notes: 'Completed 7-module curriculum blueprint, learning objectives, and Rise theme setup.'
-            }
-          ],
-          blockers: [
-            'Missing patient sample data in ANA environment',
-            'Required ACIS system screenshots pending',
-            'Clarification needed on Electronic Eligibility (EE) logic'
-          ],
-          effortPercent: 45
-        },
-        {
-          id: 'proj-2',
-          code: 'PILOT-01',
-          title: 'Product Operations & Kit Ordering Pilot (3-Course Series)',
-          phase: 'SME Review',
-          progress: 85,
-          assignedDate: '2026-10-05',
-          targetDate: '2026-12-15',
+          progress: 60,
+          assignedDate: '2026-11-02',
+          targetDate: '2026-12-11',
           completedDate: '',
           modality: 'eLearning Module',
           lmsStandard: 'SCORM 1.2',
-          seatTime: '4 Lessons (~25 mins)',
-          sourceReadiness: 'Ready / Complete',
-          tools: ['Articulate Rise 360', 'Workday LMS', 'PowerPoint'],
-          stakeholders: ['Jeff (Program Sponsor)', 'Operations SMEs'],
-          description: '3-part curriculum series. Pilot Training 1 (Multilayer Kit Ordering) converted from an 18-slide deck into a 4-lesson interactive Rise course.',
-          achievements: 'Transformed legacy 18-slide PowerPoint into a 4-lesson interactive Rise course with knowledge checks and quiz alignment.',
-          nextWeekPlan: 'Confirm final Workday LMS publication status and quiz pass/fail restoration.\nPrepare kickoff outline for Training 2 once SME feedback arrives.',
+          seatTime: '25 mins (4 Lessons)',
+          sourceReadiness: 'Partial / Gaps',
+          tools: ['Articulate Rise 360', 'Vyond', 'SCORM 1.2'],
+          stakeholders: ['Casey Lin (InfoSec SME)', 'Samira Patel (L&D Reviewer)'],
+          description: 'Interactive employee compliance module covering password hygiene, social engineering red flags, and incident reporting workflows.',
+          achievements: 'Designed interactive inbox-triage scenarios and built Lessons 1–3 in Articulate Rise 360.',
+          nextWeekPlan: 'Build Lesson 4 interactive decision tree and final 10-question mastery assessment.\nConduct internal peer QA review ahead of InfoSec beta sign-off.',
           checkIns: [
             {
-              id: 'ci-203',
+              id: 'ci-sample-102',
               date: '2026-11-25',
-              hours: 6,
-              progressSnapshot: 85,
-              notes: 'Verified Workday LMS completion rules and quiz answer-key restoration for Pilot Training 1.\nPrepared modular template for Trainings 2 & 3.'
+              hours: 11,
+              progressSnapshot: 60,
+              notes: 'Completed Lesson 3 (Spotting Phishing & Spear-Phishing Red Flags) with interactive hotspot callouts.\nIntegrated animated explainer video for multi-factor authentication.'
             },
             {
-              id: 'ci-202',
+              id: 'ci-sample-101',
               date: '2026-11-18',
               hours: 9,
-              progressSnapshot: 80,
-              notes: 'Confirmed initial pilot sign-off milestone with Jeff.\nIncorporated visual callouts for W flag, SA3, and quantity matching.'
-            },
-            {
-              id: 'ci-201',
-              date: '2026-11-04',
-              hours: 11,
-              progressSnapshot: 65,
-              notes: 'Converted 18-slide legacy deck into 4-lesson Articulate Rise course and shared pilot build with business stakeholders.'
+              progressSnapshot: 35,
+              notes: 'Finalized course storyboard, learning objectives, and Lessons 1–2 alpha build in Articulate Rise 360.'
             }
           ],
           blockers: [
-            'Awaiting final SME feedback to begin Training 2'
+            'Awaiting updated InfoSec escalation contact screenshot from Casey Lin'
           ],
-          effortPercent: 30
+          effortPercent: 65
         },
         {
-          id: 'proj-3',
-          code: 'COMP-125',
-          title: 'Annual Workplace Anti-Harassment & Compliance Refresh',
-          phase: 'On Hold',
-          progress: 75,
-          assignedDate: '2026-09-20',
-          targetDate: '2026-12-20',
-          completedDate: '',
-          modality: 'eLearning Module',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '35 mins',
-          sourceReadiness: 'Ready / Complete',
-          tools: ['Articulate Storyline 360', 'PDF Review'],
-          stakeholders: ['Clarissa (Compliance Reviewer)', 'Paige (Policy SME)'],
-          description: 'Policy alignment update covering updated organizational branding, Social Media Policy interactions, and reporting scenarios.',
-          achievements: 'Updated compliance slides 79–84, refreshed Social Media Policy interactions, and maintained original brand visual identity.',
-          nextWeekPlan: 'Project currently on hold per leadership direction; ready to resume final QA upon green light.',
-          checkIns: [
-            {
-              id: 'ci-302',
-              date: '2026-11-10',
-              hours: 2,
-              progressSnapshot: 75,
-              notes: 'Placed project on hold per leadership direction; archived latest review build and documented remaining QA checklist.'
-            },
-            {
-              id: 'ci-301',
-              date: '2026-10-15',
-              hours: 12,
-              progressSnapshot: 75,
-              notes: 'Updated slides 79–84, revised learning objectives, refreshed Social Media Policy interactions, and sent draft to Clarissa.'
-            }
-          ],
-          blockers: [
-            'Project placed on hold pending policy effective-date confirmation'
-          ],
-          effortPercent: 10
-        },
-        {
-          id: 'proj-4',
-          code: 'LMS-SCORM',
-          title: 'Legacy Assessments SCORM 1.2 Migration',
+          id: 'proj-sample-2',
+          code: 'LDR-204',
+          title: 'New Manager Coaching & Feedback Fundamentals',
           phase: 'Published',
           progress: 100,
-          assignedDate: '2026-10-12',
+          assignedDate: '2026-10-19',
           targetDate: '2026-11-20',
-          completedDate: '2026-11-18',
-          modality: 'Quiz / SCORM Migration',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '3 Assessment Packages',
+          completedDate: '2026-11-19',
+          modality: 'Blended Program',
+          lmsStandard: 'SCORM 2004',
+          seatTime: '35 mins + Facilitator Guide',
           sourceReadiness: 'Ready / Complete',
-          tools: ['SCORM 1.2', 'Workday LMS', 'Storyline 360'],
-          stakeholders: ['Deepak (L&D Manager)', 'Akshay (Co-Developer)'],
-          description: 'Repackaging and troubleshooting legacy quizzes into compliant SCORM packages for LMS migration.',
-          achievements: 'Resolved priority LMS migration errors and published 3 validated SCORM 1.2 quiz packages to shared repository.',
-          nextWeekPlan: 'Completed — monitoring post-migration learner completion logs.',
+          tools: ['Articulate Storyline 360', 'PowerPoint', 'SCORM 2004'],
+          stakeholders: ['Devon Brooks (Talent Development SME)', 'Morgan Lee (L&D Manager)'],
+          description: 'Scenario-based leadership micro-curriculum featuring branching 1:1 coaching simulations and a downloadable manager conversation guide.',
+          achievements: 'Delivered 1 day ahead of target; built branching dialogue simulation in Storyline 360 and passed full LMS QA with zero tracking issues.',
+          nextWeekPlan: 'Completed — live in LMS for Q4 leadership cohort.',
           checkIns: [
             {
-              id: 'ci-402',
-              date: '2026-11-18',
-              hours: 5,
+              id: 'ci-sample-202',
+              date: '2026-11-19',
+              hours: 8,
               progressSnapshot: 100,
-              notes: 'Resolved priority migration error packages and uploaded 3 finalized SCORM 1.2 zip files to shared LMS repository.'
+              notes: 'Incorporated final Talent Development SME copy edits, packaged SCORM 2004 zip, verified completion triggers in LMS sandbox, and published.'
             },
             {
-              id: 'ci-401',
-              date: '2026-11-06',
-              hours: 6,
-              progressSnapshot: 50,
-              notes: 'Audited quiz migration list with Deepak and Akshay; isolated manifest/completion tracking errors.'
+              id: 'ci-sample-201',
+              date: '2026-11-12',
+              hours: 14,
+              progressSnapshot: 75,
+              notes: 'Built branching 1:1 feedback simulation slides in Articulate Storyline 360 and shared beta review link with Devon Brooks.'
             }
           ],
           blockers: [],
-          effortPercent: 15
-        },
-        {
-          id: 'proj-5',
-          code: 'ONB-104',
-          title: 'Customer Intake & Order Verification Quick-Start Guide',
-          phase: 'Published',
-          progress: 100,
-          assignedDate: '2026-08-01',
-          targetDate: '2026-08-25',
-          completedDate: '2026-08-22',
-          modality: 'Microlearning',
-          lmsStandard: 'SCORM 1.2',
-          seatTime: '15 mins',
-          sourceReadiness: 'Ready / Complete',
-          tools: ['Articulate Rise 360', 'Synthesia'],
-          stakeholders: ['Operations Training Lead'],
-          description: 'Interactive microlearning module covering intake verification checklists and common order flags.',
-          achievements: 'Delivered 3 days ahead of schedule; reduced new-hire order verification errors during first 30 days.',
-          nextWeekPlan: 'Live in Workday LMS.',
-          checkIns: [
-            {
-              id: 'ci-501',
-              date: '2026-08-22',
-              hours: 16,
-              progressSnapshot: 100,
-              notes: 'Completed Rise build, Synthesia narration, and Workday LMS QA; published 3 days ahead of target.'
-            }
-          ],
-          blockers: [],
-          effortPercent: 0
+          effortPercent: 35
         }
       ]
     };
@@ -1295,16 +990,6 @@
       syncProfileUI();
       renderAll();
       if (!silent) showToast('Sample multi-week ID portfolio loaded');
-    }
-
-    function loadAccendraPreset() {
-      state.profile = JSON.parse(JSON.stringify(ACCENDRA_PORTFOLIO.profile));
-      state.projects = JSON.parse(JSON.stringify(ACCENDRA_PORTFOLIO.projects)).map(normalizeProjectSchema);
-      state.escalations = [...ACCENDRA_PORTFOLIO.escalations];
-      saveState();
-      syncProfileUI();
-      renderAll();
-      showToast('Accendra Health L&D baseline loaded');
     }
 
     function confirmClearAll() {
